@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><title>Career Bridge</title>
+<style>
+body{margin:0;font-family:Arial;background:#eef2ff}
+.top{background:#1e6fd9;text-align:center;padding:30px 10px;color:white}
+.top h1{margin:0;font-size:36px}.top h1 span{color:#ff7a00}
+.whitebox{background:white;max-width:520px;margin:30px auto;padding:30px;border-radius:10px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.btn{background:#1e6fd9;color:white;border:none;padding:11px 22px;border-radius:6px;cursor:pointer;font-weight:bold;margin:5px}
+.btn2{background:white;color:#1e6fd9;border:2px solid #1e6fd9}
+input,textarea{width:92%;padding:11px;margin:7px;border:1px solid #ccc;border-radius:8px}
+.dash{display:flex;min-height:100vh} .side{background:#1e6fd9;color:white;width:210px;padding:20px} .side div{padding:12px;cursor:pointer;border-radius:8px} .side div:hover,.side .act{background:#0a4ad6}
+.main{flex:1;padding:25px} .mini{background:white;padding:18px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:10px 0}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0} .card{background:white;padding:15px;border-radius:10px;flex:1;min-width:120px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+.item{border:1px solid #eee;padding:12px;border-radius:10px;margin:8px 0;background:#f9fbff}
+.del{background:#e11d48;color:white;border:none;padding:7px 12px;border-radius:6px;cursor:pointer}
+.edit{background:#f59e0b;color:white;border:none;padding:7px 12px;border-radius:6px;cursor:pointer}
+</style></head><body>
+<div id="home"><div class="top"><div style="font-size:45px">🎓🌉</div><h1>CAREER <span>BRIDGE</span></h1></div>
+<div class="whitebox"><h2>WELCOME TO CAREER BRIDGE</h2><p>Connect • Learn • Grow</p><br>
+<button class="btn" onclick="openPage('student','login')">Student Login</button>
+<button class="btn" onclick="openPage('recruiter','login')">Recruiter Login</button>
+<button class="btn" onclick="openPage('admin','login')">Admin</button></div></div>
+<div id="auth" style="display:none"><div class="top"><h1>CAREER <span>BRIDGE</span></h1></div>
+<div class="whitebox"><h2 id="authTitle">Student Login</h2>
+<input id="a-name" placeholder="Full Name"><input id="a-extra" placeholder="Skill / Company">
+<input id="a-email" placeholder="Email"><input id="a-pass" type="password" placeholder="Password"><br>
+<button class="btn" id="authBtn" onclick="doAuth()">Login</button>
+<button class="btn btn2" onclick="switchMode()">New? Register Here</button><br>
+<button class="btn btn2" onclick="goHome()">Back</button></div></div>
+
+<!-- STUDENT -->
+<div id="dash-student" style="display:none"><div class="dash"><div class="side"><b>Career Bridge</b><br><br>
+<div class="act" onclick="showSec('student','s-dash',this)">Dashboard</div><div onclick="showSec('student','s-posts-sec',this)">My Posts</div><div onclick="showSec('student','s-jobs-sec',this)">Jobs</div><div onclick="showSec('student','s-intern-sec',this)">Internships</div><div onclick="showSec('student','s-prof-sec',this)">My Profile</div><div onclick="goHome()">Logout</div></div>
+<div class="main">
+<div id="s-dash"><div class="top" style="border-radius:10px"><h2>Welcome, Student!</h2><p>Find jobs and share your posts</p></div>
+<div class="cards"><div class="card" onclick="showSec('student','s-posts-sec',null)"><h2 id="sc1">0</h2><p>My Posts</p></div><div class="card" onclick="showSec('student','s-jobs-sec',null)"><h2 id="sc2">0</h2><p>Jobs</p></div><div class="card" onclick="showSec('student','s-intern-sec',null)"><h2>🎓</h2><p>Internships</p></div><div class="card" onclick="showSec('student','s-prof-sec',null)"><h2>👤</h2><p>My Profile</p></div></div>
+<div class="mini"><h3>Add New Post</h3><input id="s-title" placeholder="Title"><textarea id="s-desc" placeholder="Description"></textarea><input id="s-skill" placeholder="Skill"><br><button class="btn" onclick="addPost()">Add</button></div></div>
+<div id="s-posts-sec" style="display:none"><h2>My Posts</h2><div class="mini"><div id="s-posts"></div></div><button class="btn" onclick="showSec('student','s-dash',null)">Back to Dashboard</button></div>
+<div id="s-jobs-sec" style="display:none"><h2>All Jobs</h2><div class="mini"><div id="s-jobs"></div></div><button class="btn" onclick="showSec('student','s-dash',null)">Back</button></div>
+<div id="s-intern-sec" style="display:none"><h2>Internships</h2><div class="mini"><div id="s-intern"></div><p>Internships are jobs with 'Intern' in title. Apply by contacting recruiter.</p></div><button class="btn" onclick="showSec('student','s-dash',null)">Back</button></div>
+<div id="s-prof-sec" style="display:none"><h2>My Profile</h2><div class="mini"><p><b>Name:</b> <span class="uname"></span></p><p><b>Role:</b> Student</p><p><b>Status:</b> Active</p></div><button class="btn" onclick="showSec('student','s-dash',null)">Back</button></div>
+</div></div></div>
+
+<!-- RECRUITER -->
+<div id="dash-recruiter" style="display:none"><div class="dash"><div class="side"><b>Career Bridge</b><br><br>
+<div class="act" onclick="showSec('recruiter','r-dash',this)">Dashboard</div><div onclick="showSec('recruiter','r-jobs-sec',this)">Manage Jobs</div><div onclick="showSec('recruiter','r-intern-sec',this)">Manage Internships</div><div onclick="showSec('recruiter','r-stud-sec',this)">View Students</div><div onclick="showSec('recruiter','r-rep-sec',this)">View Reports</div><div onclick="goHome()">Logout</div></div>
+<div class="main">
+<div id="r-dash"><div class="top" style="border-radius:10px"><h2>Welcome, Recruiter!</h2><p>Post jobs and find students</p></div>
+<div class="cards"><div class="card" onclick="showSec('recruiter','r-jobs-sec',null)"><h2 id="rc1">0</h2><p>My Jobs</p></div><div class="card" onclick="showSec('recruiter','r-stud-sec',null)"><h2 id="rc2">0</h2><p>Students</p></div><div class="card" onclick="showSec('recruiter','r-intern-sec',null)"><h2>🎓</h2><p>Internships</p></div><div class="card" onclick="showSec('recruiter','r-rep-sec',null)"><h2>📊</h2><p>Reports</p></div></div>
+<div class="mini"><h3>Add New Job</h3><input id="j-company" placeholder="Company"><input id="j-title" placeholder="Job Title"><textarea id="j-desc" placeholder="Description"></textarea><input id="j-salary" placeholder="Salary"><br><button class="btn" onclick="addJob()">Add</button></div></div>
+<div id="r-jobs-sec" style="display:none"><h2>Manage Jobs</h2><div class="mini"><div id="r-jobs"></div></div><button class="btn" onclick="showSec('recruiter','r-dash',null)">Back</button></div>
+<div id="r-intern-sec" style="display:none"><h2>Manage Internships</h2><div class="mini"><div id="r-intern"></div></div><button class="btn" onclick="showSec('recruiter','r-dash',null)">Back</button></div>
+<div id="r-stud-sec" style="display:none"><h2>View Students - Student Posts</h2><div class="mini"><div id="r-posts"></div></div><button class="btn" onclick="showSec('recruiter','r-dash',null)">Back</button></div>
+<div id="r-rep-sec" style="display:none"><h2>View Reports</h2><div class="mini"><p>Total Jobs: <b id="rep-j">0</b></p><p>Total Student Posts: <b id="rep-p">0</b></p><p>Total Internships: <b id="rep-i">0</b></p></div><button class="btn" onclick="showSec('recruiter','r-dash',null)">Back</button></div>
+</div></div></div>
+
+<!-- ADMIN -->
+<div id="dash-admin" style="display:none"><div class="dash"><div class="side"><b>Career Bridge</b><br><br>
+<div class="act" onclick="showSec('admin','a-dash',this)">Dashboard</div><div onclick="showSec('admin','a-users-sec',this)">Manage Users</div><div onclick="showSec('admin','a-jobs-sec',this)">Manage Jobs</div><div onclick="showSec('admin','a-intern-sec',this)">Manage Internships</div><div onclick="showSec('admin','a-rep-sec',this)">View Reports</div><div onclick="goHome()">Logout</div></div>
+<div class="main">
+<div id="a-dash"><div class="top" style="border-radius:10px"><h2>Welcome, Admin!</h2><p>Manage users, jobs and reports</p></div>
+<div class="cards"><div class="card" onclick="showSec('admin','a-users-sec',null)"><h2 id="ac1">0</h2><p>Total Users</p></div><div class="card" onclick="showSec('admin','a-jobs-sec',null)"><h2 id="ac2">0</h2><p>Total Jobs</p></div><div class="card" onclick="showSec('admin','a-users-sec',null)"><h2 id="ac3">0</h2><p>Total Posts</p></div><div class="card" onclick="showSec('admin','a-rep-sec',null)"><h2>📊</h2><p>Reports</p></div></div>
+<div class="mini"><h3>Quick View - All Posts</h3><div id="a-posts-quick"></div></div></div>
+<div id="a-users-sec" style="display:none"><h2>Manage Users - All Student Posts (Users)</h2><div class="mini"><div id="a-posts"></div></div><button class="btn" onclick="showSec('admin','a-dash',null)">Back</button></div>
+<div id="a-jobs-sec" style="display:none"><h2>Manage Jobs</h2><div class="mini"><div id="a-jobs"></div></div><button class="btn" onclick="showSec('admin','a-dash',null)">Back</button></div>
+<div id="a-intern-sec" style="display:none"><h2>Manage Internships</h2><div class="mini"><div id="a-intern"></div></div><button class="btn" onclick="showSec('admin','a-dash',null)">Back</button></div>
+<div id="a-rep-sec" style="display:none"><h2>View Reports</h2><div class="mini"><p>Total Users / Posts: <b id="arep-p">0</b></p><p>Total Jobs: <b id="arep-j">0</b></p><p>Total Internships: <b id="arep-i">0</b></p><p>Platform Status: <b>Active ✅</b></p></div><button class="btn" onclick="showSec('admin','a-dash',null)">Back</button></div>
+</div></div></div>
+
+<script>
+const API="http://127.0.0.1:8000"; let role="", mode="login";
+function goHome(){['home','auth','dash-student','dash-recruiter','dash-admin'].forEach(i=>document.getElementById(i).style.display='none'); document.getElementById('home').style.display='block';}
+function openPage(r,m){role=r; mode=m; ['home','auth','dash-student','dash-recruiter','dash-admin'].forEach(i=>document.getElementById(i).style.display='none'); document.getElementById('auth').style.display='block'; document.getElementById('authTitle').innerText=r.toUpperCase()+" "+(m=='login'?'Login':'Register'); document.getElementById('authBtn').innerText=m=='login'?'Login':'Register'; document.getElementById('a-name').style.display=m=='register'?'block':'none'; document.getElementById('a-extra').style.display=(r!='admin'&&m=='register')?'block':'none';}
+function switchMode(){openPage(role, mode=='login'?'register':'login');}
+function showSec(r,secId,el){let prefix=r=='student'?'s-':r=='recruiter'?'r-':'a-'; let all=['dash','posts-sec','jobs-sec','intern-sec','prof-sec','stud-sec','rep-sec','users-sec']; all.forEach(s=>{let e=document.getElementById(prefix+s); if(e)e.style.display='none';}); let t=document.getElementById(secId); if(t)t.style.display='block'; if(el){let side=el.parentElement; side.querySelectorAll('div').forEach(d=>d.classList.remove('act')); el.classList.add('act');} loadAll();}
+async function doAuth(){let email=document.getElementById('a-email').value, pass=document.getElementById('a-pass').value, name=document.getElementById('a-name').value, extra=document.getElementById('a-extra').value; let url=role=='admin'?"/login/admin":(mode=='register'?"/register/"+role:"/login/"+role); let r=await fetch(API+url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,email:email,password:pass,extra:extra})}); let d=await r.json(); if(mode=='register'){alert("Registered! Now Login"); openPage(role,'login'); return;} if(d.ok){localStorage.setItem('uname',d.user?d.user.name:email); document.querySelectorAll('.uname').forEach(e=>e.innerText=localStorage.getItem('uname')); ['home','auth','dash-student','dash-recruiter','dash-admin'].forEach(i=>document.getElementById(i).style.display='none'); document.getElementById('dash-'+role).style.display='block'; loadAll();} else alert("Login Failed! Register first");}
+async function addPost(){await fetch(API+"/posts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:localStorage.getItem('uname')||"Student",title:document.getElementById('s-title').value,description:document.getElementById('s-desc').value,skill:document.getElementById('s-skill').value})}); alert("Added"); loadAll();}
+async function addJob(){await fetch(API+"/jobs",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({company:document.getElementById('j-company').value,title:document.getElementById('j-title').value,description:document.getElementById('j-desc').value,salary:document.getElementById('j-salary').value})}); alert("Added"); loadAll();}
+async function delPost(id){if(confirm("Delete?")){await fetch(API+"/posts/"+id,{method:"DELETE"}); loadAll();}}
+async function delJob(id){if(confirm("Delete?")){await fetch(API+"/jobs/"+id,{method:"DELETE"}); loadAll();}}
+async function editPost(p){let t=prompt("New Title",p.title); if(!t)return; await fetch(API+"/posts/"+p.id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({student_name:p.student_name,title:t,description:p.description,skill:p.skill})}); loadAll();}
+async function editJob(j){let t=prompt("New Title",j.title); if(!t)return; await fetch(API+"/jobs/"+j.id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({company:j.company,title:t,description:j.description,salary:j.salary})}); loadAll();}
+async function loadAll(){let posts=await (await fetch(API+"/posts")).json(); let jobs=await (await fetch(API+"/jobs")).json(); let interns=jobs.filter(j=>j.title.toLowerCase().includes('intern')); let ph=posts.map(p=>`<div class="item"><b>${p.title}</b> - ${p.student_name} | ${p.skill}<br>${p.description}<br><button class="edit" onclick='editPost(${JSON.stringify(p)})'>Edit</button> <button class="del" onclick="delPost(${p.id})">Delete</button></div>`).join('')||'No posts'; let jh=jobs.map(j=>`<div class="item"><b>${j.title} - ${j.company}</b> | ${j.salary}<br>${j.description}<br><button class="edit" onclick='editJob(${JSON.stringify(j)})'>Edit</button> <button class="del" onclick="delJob(${j.id})">Delete</button></div>`).join('')||'No jobs'; let ih=interns.map(j=>`<div class="item"><b>${j.title} - ${j.company}</b> | ${j.salary}<br>${j.description}<br><button class="edit" onclick='editJob(${JSON.stringify(j)})'>Edit</button> <button class="del" onclick="delJob(${j.id})">Delete</button></div>`).join('')||'No internships - Add a Job with Intern in title'; let set=(id,v)=>{let e=document.getElementById(id); if(e)e.innerHTML=v}; set('s-posts',ph); set('r-posts',ph); set('a-posts',ph); set('a-posts-quick',ph); set('s-jobs',jh); set('r-jobs',jh); set('a-jobs',jh); set('s-intern',ih); set('r-intern',ih); set('a-intern',ih); let setT=(id,v)=>{let e=document.getElementById(id); if(e)e.innerText=v}; setT('sc1',posts.length); setT('sc2',jobs.length); setT('rc1',jobs.length); setT('rc2',posts.length); setT('ac1',posts.length); setT('ac2',jobs.length); setT('ac3',posts.length); setT('rep-j',jobs.length); setT('rep-p',posts.length); setT('rep-i',interns.length); setT('arep-j',jobs.length); setT('arep-p',posts.length); setT('arep-i',interns.length);}
+</script></body></html>
